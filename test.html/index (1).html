@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enneagram and MBTI provided by 경빈</title>
+    <style>
+        :root {
+            --bg-primary: #FFF9E6;
+            --bg-secondary: #FFFFFF;
+            --accent-yellow: #FFF176;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: #F0E68C;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; 
+            background: var(--bg-primary); 
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 15px;
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: var(--bg-secondary); 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(255,241,118,0.3);
+            padding: 30px 25px;
+            border: 2px solid var(--border-color);
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 20px 15px; border-radius: 15px; }
+        }
+        
+        h1 { text-align: center; color: var(--text-primary); margin-bottom: 30px; font-size: 2.2em; }
+        h2 { text-align: center; margin-bottom: 25px; font-size: 1.8em; color: var(--text-primary); }
+        h3 { margin-bottom: 15px; font-size: 1.3em; color: var(--text-primary); }
+        
+        @media (max-width: 768px) { h1 { font-size: 1.8em; } }
+        
+        .progress { text-align: center; margin-bottom: 25px; font-size: 1.1em; color: var(--text-secondary); background: var(--accent-yellow); padding: 12px; border-radius: 12px; font-weight: 600; }
+        
+        .question { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border-left: 5px solid var(--accent-yellow); 
+            background: var(--bg-primary); 
+            border-radius: 12px;
+        }
+        @media (max-width: 768px) { .question { padding: 15px; } }
+        
+        .question-num {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: var(--text-primary);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        
+        .question-text { font-weight: 600; margin-bottom: 15px; font-size: 1.05em; }
+        
+        .radio-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        label { 
+            flex: 1; min-width: 130px; 
+            display: flex; align-items: center; 
+            padding: 10px 14px; 
+            border: 2px solid var(--border-color); 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            font-weight: 500;
+            background: var(--bg-secondary);
+            font-size: 0.95em;
+        }
+        label:hover { background: var(--accent-yellow); transform: translateY(-2px); }
+        input[type="radio"] { margin-right: 6px; transform: scale(1.15); cursor: pointer; }
+        
+        @media (max-width: 768px) {
+            .radio-group { flex-direction: column; gap: 10px; }
+            label { min-width: auto; justify-content: flex-start; }
+        }
+        
+        .navigation { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-top: 35px; 
+            padding-top: 25px; 
+            border-top: 2px solid var(--border-color);
+            gap: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .navigation { flex-direction: column; }
+        }
+        
+        button { 
+            padding: 15px 30px; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-size: 1.1em; 
+            font-weight: 600;
+            transition: all 0.3s; 
+            min-width: 140px;
+        }
+        
+        @media (max-width: 768px) {
+            button { min-width: auto; width: 100%; }
+        }
+        
+        .prev-btn { background: var(--text-secondary); color: white; }
+        .prev-btn:hover:not(:disabled) { background: #555; transform: translateY(-2px); }
+        .prev-btn:disabled { background: #ddd; cursor: not-allowed; opacity: 0.5; }
+        
+        .next-btn { background: var(--accent-yellow); color: var(--text-primary); }
+        .next-btn:hover:not(:disabled) { background: #FFEB3B; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,235,59,0.4); }
+        .next-btn:disabled { background: #f0f0f0; cursor: not-allowed; color: #999; }
+        
+        .finish-btn { 
+            background: var(--accent-yellow); 
+            color: var(--text-primary); 
+            width: 100%; 
+            padding: 18px; 
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+        
+        .finish-btn:hover { 
+            background: #FFEB3B;
+            box-shadow: 0 5px 15px rgba(255,235,59,0.4);
+        }
+        
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.5s ease-in; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .mbti-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 15px; 
+            margin-top: 25px; 
+        }
+        
+        .mbti-option { 
+            padding: 22px 18px; 
+            border: 2px solid var(--border-color); 
+            border-radius: 12px; 
+            cursor: pointer; 
+            text-align: center; 
+            transition: all 0.3s; 
+            background: var(--bg-primary); 
+            font-weight: 600;
+        }
+        
+        .mbti-option:hover { 
+            background: var(--accent-yellow); 
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,241,118,0.4);
+        }
+        
+        .mbti-option.selected { 
+            background: var(--accent-yellow); 
+            border-color: var(--text-primary); 
+            box-shadow: 0 5px 15px rgba(255,235,59,0.5);
+        }
+        
+        @media (max-width: 768px) { 
+            .mbti-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        }
+        
+        .result-charts { margin: 30px 0; }
+        
+        .chart-group { 
+            margin-bottom: 40px; 
+            padding: 25px;
+            background: var(--bg-primary);
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+        }
+        
+        .chart-title { 
+            font-size: 1.4em; 
+            font-weight: 700; 
+            margin-bottom: 25px; 
+            color: var(--text-primary); 
+        }
+        
+        .bar-container {
+            margin-bottom: 20px;
+        }
+        
+        .bar { 
+            display: flex;
+            align-items: center;
+            height: 45px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+        
+        .bar-label { 
+            font-weight: 700; 
+            margin-right: 20px; 
+            min-width: 140px;
+            padding: 0 15px;
+            white-space: nowrap;
+            font-size: 1em;
+        }
+        
+        .bar-fill { 
+            height: 100%; 
+            background: linear-gradient(90deg, #FFEB3B, #FDD835); 
+            border-radius: 0 10px 10px 0;
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            position: relative;
+        }
+        
+        .bar-percent { 
+            font-weight: 700; 
+            color: var(--text-primary);
+            font-size: 1.1em;
+        }
+        
+        @media (max-width: 768px) {
+            .bar-label { min-width: 100px; font-size: 0.9em; margin-right: 10px; }
+        }
+        
+        .result-section { 
+            margin: 35px 0; 
+            padding: 25px; 
+            background: var(--bg-primary); 
+            border-radius: 15px; 
+            border-left: 5px solid var(--accent-yellow);
+            box-shadow: 0 3px 10px rgba(255,241,118,0.2);
+        }
+        
+        .result-section h3 { 
+            color: var(--text-primary); 
+            margin-bottom: 18px; 
+            font-size: 1.4em; 
+        }
+        
+        .result-section h4 {
+            color: var(--text-primary);
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-size: 1.15em;
+        }
+        
+        .result-section p, .result-section ul { 
+            margin-bottom: 14px; 
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        .result-section ul { 
+            padding-left: 25px; 
+        }
+        
+        .result-section li { 
+            margin-bottom: 10px;
+        }
+        
+        .basis-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .disclaimer { 
+            background: #FFF8E1; 
+            padding: 28px; 
+            border-radius: 15px; 
+            border-left: 5px solid #FFB300; 
+            margin-top: 40px; 
+            font-style: italic; 
+            color: var(--text-secondary); 
+            text-align: center;
+            line-height: 1.8;
+            box-shadow: 0 3px 10px rgba(255,179,0,0.15);
+        }
+        
+        .disclaimer strong {
+            display: block;
+            font-style: normal;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #FF8C00;
+        }
+        
+        .enneagram-type-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .mbti-type-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent-yellow);
+            background: var(--bg-primary);
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .result-section { padding: 20px 15px; }
+            .disclaimer { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 Enneagram and MBTI provided by 경빈 🌟</h1>
+        
+        <!-- 진행률 -->
+        <div class="progress" id="progress">페이지 1 / 13 (0/144)</div>
+
+        <!-- 에니어그램 검사 페이지들 -->
+        <div id="enneagram-pages" class="section active">
+            <div id="question-container"></div>
+            <div class="navigation" id="navigation">
+                <button class="prev-btn" id="prev-btn-enneagram" onclick="prevPage()" disabled>이전</button>
+                <button class="next-btn" id="next-btn-enneagram" onclick="nextPage()">다음</button>
+            </div>
+        </div>
+
+        <!-- MBTI 선택 페이지 -->
+        <div id="mbti-page" class="section">
+            <h2>📊 MBTI 유형 선택</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em; color: var(--text-secondary);">
+                에니어그램 검사를 완료하셨습니다!<br>이제 MBTI 유형을 선택하여 통합 분석 결과을 확인하세요.
+            </p>
+            <div class="mbti-grid" id="mbti-grid"></div>
+            <div class="navigation" style="margin-top: 40px;">
+                <button class="prev-btn" onclick="goBackToTest()">이전</button>
+                <button class="next-btn" id="mbti-next" onclick="showFinalResult()" disabled>결과 확인</button>
+            </div>
+        </div>
+
+        <!-- 최종 결과 페이지 -->
+        <div id="result-page" class="section">
+            <div id="final-result"></div>
+            <div class="disclaimer">
+                <strong>⚠️ 중요 안내</strong>
+                위 결과는 전문적인 분석이 아닌 약식 분석입니다. 더 정확한 결과는 전문가에게 상담하길 바랍니다.<br>
+                결과는 성향과 경향성을 분석한 참고 자료입니다. 절대 이 내용에 자신을 한정하지 마세요~ 💛
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 에니어그램 문항 데이터 (새로운 144개 문항)
+        const questionsData = {
+            "type1": [
+                {"id":"1-1","text":"나는 팀 프로젝트에서 일의 기준과 원칙이 명확하지 않으면, 업무를 시작하기 전에 스스로 기준을 정하려고 노력한다.","reverse":false},
+                {"id":"1-2","text":"나는 맡은 업무에서 결과보다 정확성과 정밀함을 우선시한다.","reverse":false},
+                {"id":"1-3","text":"규칙이나 지침이 일관되지 않으면, 프로젝트 진행 방향을 잡기 어렵다고 느낀다.","reverse":false},
+                {"id":"1-4","text":"다른 사람이 정해진 기준을 어기면, 이를 바로잡고 싶어진다.","reverse":false},
+                {"id":"1-5","text":"실수가 드러나면, 문제보다 나 자신을 먼저 돌아보며 자책하는 편이다.","reverse":false},
+                {"id":"1-6","text":"약속 시간이나 업무 마감일을 반드시 지키려고 노력한다.","reverse":false},
+                {"id":"1-7","text":"업무를 처리할 때 정리정돈과 체계성을 중요하게 생각한다.","reverse":false},
+                {"id":"1-8","text":"누군가 잘못된 정보를 제공하면, 즉시 사실 여부를 확인하려 한다.","reverse":false},
+                {"id":"1-9","text":"맡은 일에서 완성되지 않은 부분이 있으면 마음이 불편하다.","reverse":false},
+                {"id":"1-10","text":"나의 방식과 원칙이 옳다는 확신이 강하다.","reverse":false},
+                {"id":"1-11","text":"부정확하거나 불공정한 상황을 참기 어렵다.","reverse":false},
+                {"id":"1-12","text":"팀 회의에서 비판적 의견을 제시할 때 주저하지 않는다.","reverse":false},
+                {"id":"1-13","text":"업무를 수행하며 실수를 최소화하기 위해 사전에 철저히 준비한다.","reverse":false},
+                {"id":"1-14","text":"잘못된 행동이나 규칙 위반을 보면 강한 분노를 느낀다.","reverse":false},
+                {"id":"1-15","text":"나 자신뿐 아니라 다른 사람에게도 높은 기준을 적용하는 편이다.","reverse":false},
+                {"id":"1-16","text":"내 행동이나 결정이 정확하지 않으면 불편함을 느낀다.","reverse":false}
+            ],
+            "type2": [
+                {"id":"2-1","text":"다른 사람의 부탁을 쉽게 거절하지 못한다.","reverse":false},
+                {"id":"2-2","text":"주변 사람이 힘들면 먼저 도움의 손길을 내민다.","reverse":false},
+                {"id":"2-3","text":"누군가 내 도움이 필요하다는 것을 알면 만족감을 느낀다.","reverse":false},
+                {"id":"2-4","text":"타인의 감정을 잘 파악하고 공감하려 노력한다.","reverse":false},
+                {"id":"2-5","text":"호의를 베풀고 칭찬이나 인정을 받을 때 행복하다.","reverse":false},
+                {"id":"2-6","text":"내 의견보다 타인의 필요를 먼저 고려하는 편이다.","reverse":false},
+                {"id":"2-7","text":"거절당하면 오랫동안 마음이 걸린다.","reverse":false},
+                {"id":"2-8","text":"도움 제공 시 상대가 감사를 표현하면 만족감을 느낀다.","reverse":false},
+                {"id":"2-9","text":"남의 부탁을 거절하면 죄책감을 느끼는 편이다.","reverse":false},
+                {"id":"2-10","text":"내 행동이 상대방에게 긍정적인 영향을 주길 원한다.","reverse":false},
+                {"id":"2-11","text":"다른 사람에게 필요한 존재가 되고 싶다는 욕구가 강하다.","reverse":false},
+                {"id":"2-12","text":"다른 사람의 슬픔이나 고통에 깊이 공감한다.","reverse":false},
+                {"id":"2-13","text":"상대가 내 도움을 당연하게 여길 때 서운함을 느낀다.","reverse":false},
+                {"id":"2-14","text":"타인을 돕고 인정받는 상황에서 동기부여를 느낀다.","reverse":false},
+                {"id":"2-15","text":"내 도움을 필요로 하는 상황에 자연스럽게 끌린다.","reverse":false},
+                {"id":"2-16","text":"누군가 내 호의를 의심하면 상처받는다.","reverse":false}
+            ],
+            "type3": [
+                {"id":"3-1","text":"목표를 달성하기 위해 세부 계획과 성과 지표를 먼저 확인한다.","reverse":false},
+                {"id":"3-2","text":"업무에서 결과가 눈에 보이지 않으면 동기부여가 낮아진다.","reverse":false},
+                {"id":"3-3","text":"발표나 업무 전, 다른 사람들이 나를 능력 있는 사람으로 볼지 신경 쓴다.","reverse":false},
+                {"id":"3-4","text":"회의에서 내 아이디어가 채택되지 않으면, 내 성과가 평가절하됐다고 느낀다.","reverse":false},
+                {"id":"3-5","text":"동료가 좋은 평가를 받으면, 나도 더 뛰어난 결과를 보여야 한다고 느낀다.","reverse":false},
+                {"id":"3-6","text":"업무에서 성과가 눈에 보이면, 자신감과 동기부여가 생긴다.","reverse":false},
+                {"id":"3-7","text":"프로젝트가 지연되면, 바로 효율적인 해결책을 찾으려 한다.","reverse":false},
+                {"id":"3-8","text":"중요한 역할에서 실패할 가능성이 보이면, 미리 대비책을 찾는다.","reverse":false},
+                {"id":"3-9","text":"내 성과를 인정받지 못하면 불안감을 느낀다.","reverse":false},
+                {"id":"3-10","text":"자신의 성취를 기록하고 수치화하여 관리하는 편이다.","reverse":false},
+                {"id":"3-11","text":"여러 업무가 있을 때, 즉시 성취감이 느껴지는 일부터 처리한다.","reverse":false},
+                {"id":"3-12","text":"새로운 기회를 고려할 때, 성공 가능성과 인정받을 정도를 먼저 생각한다.","reverse":false},
+                {"id":"3-13","text":"감정보다는 결과 중심으로 의사결정을 한다.","reverse":false},
+                {"id":"3-14","text":"스스로 사회적 성공자라는 이미지를 유지하려 노력한다.","reverse":false},
+                {"id":"3-15","text":"새로운 사람을 만날 때, 내 능력과 성취를 보여주려 노력한다.","reverse":false},
+                {"id":"3-16","text":"준비가 부족해도 능력 있는 사람처럼 행동하려 한다.","reverse":false}
+            ],
+            "type4": [
+                {"id":"4-1","text":"평범한 것보다 독특함과 차별성을 추구한다.","reverse":false},
+                {"id":"4-2","text":"내 감정을 자주 인식하며 글이나 예술로 표현하려 한다.","reverse":false},
+                {"id":"4-3","text":"슬픔이나 외로움을 자주 경험하며 이를 내면적으로 분석한다.","reverse":false},
+                {"id":"4-4","text":"진정성 없는 관계에는 흥미를 느끼지 않는다.","reverse":false},
+                {"id":"4-5","text":"내 감정을 솔직하게 드러내려 한다.","reverse":false},
+                {"id":"4-6","text":"타인과의 차별성을 소중히 여기며 개성 있는 방식을 선호한다.","reverse":false},
+                {"id":"4-7","text":"감정과 생각을 글·예술로 표현하며 내면을 탐구한다.","reverse":false},
+                {"id":"4-8","text":"평범한 환경이나 방식을 피하고 개성 있는 선택을 한다.","reverse":false},
+                {"id":"4-9","text":"지나간 기억이나 경험에 종종 집착한다.","reverse":false},
+                {"id":"4-10","text":"사랑받지 못한다고 느낄 때, 위축되고 불안하다.","reverse":false},
+                {"id":"4-11","text":"음악, 그림, 시 등 심미적 경험에 강하게 끌린다.","reverse":false},
+                {"id":"4-12","text":"남들과 달라야 한다는 욕구가 강하다.","reverse":false},
+                {"id":"4-13","text":"타인의 무심한 행동에 민감하게 반응한다.","reverse":false},
+                {"id":"4-14","text":"내면에서 오는 허전함이나 공허함을 자주 느낀다.","reverse":false},
+                {"id":"4-15","text":"내 진짜 모습이 인정받지 못할까 불안하다.","reverse":false},
+                {"id":"4-16","text":"내 감정을 숨기지 않고 솔직하게 표현하려 한다.","reverse":false}
+            ],
+            "type5": [
+                {"id":"5-1","text":"혼자만의 시간과 공간을 반드시 확보하려 한다.","reverse":false},
+                {"id":"5-2","text":"프로젝트나 과제를 수행하기 전, 자료를 먼저 분석하고 계획을 세운다.","reverse":false},
+                {"id":"5-3","text":"새로운 주제나 업무를 맡으면, 관련 자료를 충분히 조사하고 이해하려 한다.","reverse":false},
+                {"id":"5-4","text":"타인의 의견보다 논리적 근거와 정보를 우선 확인한다.","reverse":false},
+                {"id":"5-5","text":"복잡한 문제를 마주하면, 여러 가능성과 장단점을 먼저 분석한다.","reverse":false},
+                {"id":"5-6","text":"타인의 주장이나 의견에 동의하기 전에, 충분히 검증하려 한다.","reverse":false},
+                {"id":"5-7","text":"동료나 친구가 자주 연락하면, 일정과 에너지를 고려해 관여를 제한한다.","reverse":false},
+                {"id":"5-8","text":"그룹 내 논의에서 감정적 표현이 많으면, 관찰과 기록에 집중한다.","reverse":false},
+                {"id":"5-9","text":"전문 분야에서 몰입하며, 새로운 관점이나 정보를 수집하는 과정이 즐겁다.","reverse":false},
+                {"id":"5-10","text":"새로운 프로젝트를 맡기 전에, 내 전문성을 충분히 활용할 수 있는지 고려한다.","reverse":false},
+                {"id":"5-11","text":"불필요한 시간 낭비를 피하기 위해 반복적이고 중요하지 않은 업무에 최소한의 노력만 투자한다.","reverse":false},
+                {"id":"5-12","text":"긴급하지 않은 요청이나 회의 참여 시, 신중히 참여 여부를 결정한다.","reverse":false},
+                {"id":"5-13","text":"문제를 마주하면 즉각 행동보다, 먼저 결과와 대응 전략을 생각한다.","reverse":false},
+                {"id":"5-14","text":"혼자 있는 시간이 충분하지 않으면 정신적 피로와 불안을 크게 느낀다.","reverse":false},
+                {"id":"5-15","text":"필요할 때에도 타인과 즉시 의견을 공유하고 협력하는 것이 자연스럽다.","reverse":true},
+                {"id":"5-16","text":"정보가 충분하지 않아도, 즉각 행동에 옮기고 경험을 통해 학습한다.","reverse":true}
+            ],
+            "type6": [
+                {"id":"6-1","text":"나는 항상 위험에 대비해 만일의 상황을 계획한다.","reverse":false},
+                {"id":"6-2","text":"남에게 쉽게 신뢰를 허락하지 않는다.","reverse":false},
+                {"id":"6-3","text":"권위 있는 사람의 지시에 의존하는 경향이 있다.","reverse":false},
+                {"id":"6-4","text":"새로운 시도를 앞두고 걱정이 많아진다.","reverse":false},
+                {"id":"6-5","text":"규칙이나 절차를 철저히 지킨다.","reverse":false},
+                {"id":"6-6","text":"자신감이 부족하다고 느끼는 일이 많다.","reverse":false},
+                {"id":"6-7","text":"나의 충성심이 때로 집착으로 변할 때가 있다.","reverse":false},
+                {"id":"6-8","text":"누구에게 의지할지를 신중히 선택한다.","reverse":false},
+                {"id":"6-9","text":"불리할 것 같으면 일단 피하는 편이다.","reverse":false},
+                {"id":"6-10","text":"부담이나 스트레스를 많이 느낀다.","reverse":false},
+                {"id":"6-11","text":"타인의 기대를 실망시키는 것이 두렵다.","reverse":false},
+                {"id":"6-12","text":"중요한 결정을 할 때 망설임이 많다.","reverse":false},
+                {"id":"6-13","text":"문제 발생 시 책임을 남에게 전가할 때가 있다.","reverse":false},
+                {"id":"6-14","text":"침착하고 객관적으로 확인하는 스타일이다.","reverse":false},
+                {"id":"6-15","text":"틀리면 어쩌지 하는 생각이 자주 든다.","reverse":false},
+                {"id":"6-16","text":"뒷일을 미리 계획하지 않으면 불안하다.","reverse":false}
+            ],
+            "type7": [
+                {"id":"7-1","text":"나는 늘 여러 일을 동시에 벌인다.","reverse":false},
+                {"id":"7-2","text":"변화와 새로움을 즐긴다.","reverse":false},
+                {"id":"7-3","text":"같은 일상에 쉽게 지루해한다.","reverse":false},
+                {"id":"7-4","text":"여행, 취미, 오락 등 새로운 경험을 추구한다.","reverse":false},
+                {"id":"7-5","text":"계획보다는 즉흥적 행동을 선호한다.","reverse":false},
+                {"id":"7-6","text":"힘든 순간에도 긍정적인 해법을 찾는다.","reverse":false},
+                {"id":"7-7","text":"제한이나 통제를 심하게 싫어한다.","reverse":false},
+                {"id":"7-8","text":"다양한 인간관계를 맺으려 노력한다.","reverse":false},
+                {"id":"7-9","text":"재미없는 대화엔 곧바로 관심을 잃는다.","reverse":false},
+                {"id":"7-10","text":"모임이나 행사에 주도적으로 참여한다.","reverse":false},
+                {"id":"7-11","text":"권태롭거나 침체된 분위기에 저항한다.","reverse":false},
+                {"id":"7-12","text":"즉각적인 만족을 중요하게 여긴다.","reverse":false},
+                {"id":"7-13","text":"남의 기대보다 내 즐거움이 더 중요하다.","reverse":false},
+                {"id":"7-14","text":"힘든 일은 장난처럼 넘기려는 습관이 있다.","reverse":false},
+                {"id":"7-15","text":"항상 대안과 옵션을 염두에 둔다.","reverse":false},
+                {"id":"7-16","text":"계획이 틀어져도 잘 웃고 넘긴다.","reverse":false}
+            ],
+            "type8": [
+                {"id":"8-1","text":"자신의 생각과 신념을 뚜렷하게 주장한다.","reverse":false},
+                {"id":"8-2","text":"힘의 논리가 작용하는 상황에서 두려움 없이 나선다.","reverse":false},
+                {"id":"8-3","text":"타인의 약함을 보면 돕거나 보호하고 싶은 욕구가 생긴다.","reverse":false},
+                {"id":"8-4","text":"불공정한 상황엔 강력히 맞선다.","reverse":false},
+                {"id":"8-5","text":"갈등을 회피하지 않는다.","reverse":false},
+                {"id":"8-6","text":"주도권을 잡고 자신이 이끈다는 자부심이 있다.","reverse":false},
+                {"id":"8-7","text":"남에게 의존하기보다 독립을 중시한다.","reverse":false},
+                {"id":"8-8","text":"자신의 분노나 불만을 바로 드러낸다.","reverse":false},
+                {"id":"8-9","text":"약한 모습은 절대 보이고 싶지 않다.","reverse":false},
+                {"id":"8-10","text":"위험을 감수하고 도전하는 일이 많다.","reverse":false},
+                {"id":"8-11","text":"책임지는 자리에 올랐을 때 힘을 느낀다.","reverse":false},
+                {"id":"8-12","text":"다른 사람의 지시나 간섭을 견디기 힘들다.","reverse":false},
+                {"id":"8-13","text":"권력과 통제에 민감하게 반응한다.","reverse":false},
+                {"id":"8-14","text":"주변 사람을 보호하려는 성향이 강하다.","reverse":false},
+                {"id":"8-15","text":"상대방의 '밀어붙이는' 스타일을 곧바로 알아챈다.","reverse":false},
+                {"id":"8-16","text":"내 결정에 대한 책임은 반드시 진다고 생각한다.","reverse":false}
+            ],
+            "type9": [
+                {"id":"9-1","text":"갈등을 가능한 한 피하려 한다.","reverse":false},
+                {"id":"9-2","text":"타협안을 제시할 때 주도적으로 나선다.","reverse":false},
+                {"id":"9-3","text":"남의 요구에 쉽게 동의한다.","reverse":false},
+                {"id":"9-4","text":"내 주장보다 조화를 중시한다.","reverse":false},
+                {"id":"9-5","text":"큰 소리나 싸움에 매우 불편함을 느낀다.","reverse":false},
+                {"id":"9-6","text":"환경 변화에도 유연하게 적응하는 편이다.","reverse":false},
+                {"id":"9-7","text":"내가 내린 결정에 자신 없는 일이 잦다.","reverse":false},
+                {"id":"9-8","text":"사람들 사이를 부드럽게 연결하려 노력한다.","reverse":false},
+                {"id":"9-9","text":"자신의 감정 표현을 자주 억제한다.","reverse":false},
+                {"id":"9-10","text":"상대방의 관점에서 잘 이해하려 한다.","reverse":false},
+                {"id":"9-11","text":"소속 집단의 평화가 중요하다.","reverse":false},
+                {"id":"9-12","text":"중요한 일도 미루거나 내버려두는 경우가 많다.","reverse":false},
+                {"id":"9-13","text":"갈등 상황에서 주도적으로 나서는 일이 드물다.","reverse":false},
+                {"id":"9-14","text":"에너지가 빨리 소모되는 일을 피한다.","reverse":false},
+                {"id":"9-15","text":"주변 사람들이 행복할 때 편안함을 느낀다.","reverse":false},
+                {"id":"9-16","text":"큰 결정을 앞두고도 평정심을 유지하려 노력한다.","reverse":false}
+            ]
+        };
+
+        // 에니어그램 유형 정보
+        const typeNames = {
+            1: "개혁가", 2: "조력자", 3: "성취자",
+            4: "개성주의자", 5: "탐구자", 6: "충성주의자",
+            7: "낙천주의자", 8: "도전자", 9: "평화주의자"
+        };
+
+        const typeDescriptions = {
+            1: "원칙을 중시하고 완벽을 추구하는 개혁적 성향",
+            2: "타인을 돕고 관계를 중시하는 따뜻한 성향", 
+            3: "성과와 성공을 추구하는 목표 지향적 성향",
+            4: "개성과 창의성을 소중히 여기는 예술적 감성",
+            5: "지식과 독립을 중시하는 사색적 탐구 성향",
+            6: "안정과 신뢰를 중요시하는 충성스러운 성향",
+            7: "낙관적이고 모험을 즐기는 자유로운 성향",
+            8: "강인하고 리더십이 강한 보호자 성향",
+            9: "평화와 조화를 사랑하는 유연한 성향"
+        };
+
+        // 날개 유형 조합 (18가지)
+        const wingCombinations = {
+            '1w9': "1w9 (개혁가-평화주의자): 원칙과 조화의 균형을 추구. 완벽주의적 성향을 평화적 태도로 완화하며, 이상주의와 실천력을 조화시킴. 논리적 분석과 타협 능력이 강점이나, 결정 지연 가능성 존재.",
+            '1w2': "1w2 (개혁가-조력자): 정의로운 개혁가. 도덕적 원칙을 바탕으로 타인을 돕는 사명감 강함. 비판적 사고와 따뜻한 공감이 결합되나, 자기희생적 경향 주의.",
+            '2w1': "2w1 (조력자-개혁가): 도덕적 조력자. 도움의 질적 완벽성을 추구하며, 타인 중심적 봉사에 헌신. 공감력과 원칙이 강하나, 자기 요구 억제 위험.",
+            '2w3': "2w3 (조력자-성취자): 매력적인 조력자. 관계 형성과 성과 지향이 결합되어 대인영향력 강함. 따뜻함과 야망의 조화이나, 인정 욕구 과다 주의.",
+            '3w2': "3w2 (성취자-조력자): 사랑받는 성취자. 성공을 통해 타인에게 긍정적 영향 미치려 함. 카리스마와 공감력으로 리더십 발휘하나, 진정성 상실 위험.",
+            '3w4': "3w4 (성취자-개성주의자): 독창적 성취자. 성공을 개성 표현 수단으로 활용하며 창의적 목표 추구. 독특함과 성과 지향의 조화이나, 정체성 혼란 가능.",
+            '4w3': "4w3 (개성주의자-성취자): 예술적 성취자. 독창성을 인정받는 방식으로 표현하며, 감정과 야망 결합. 창의력 강하나, 실패에 대한 과민 반응 주의.",
+            '4w5': "4w5 (개성주의자-탐구자): 보헤미안. 깊은 내면 탐구와 독창적 표현 추구. 예술적 통찰력 뛰어나나, 고립과 우울 경향 주의.",
+            '5w4': "5w4 (탐구자-개성주의자): 아이콘클라스트. 지적 독창성과 감성적 깊이 결합. 독립적 사고와 창의적 통찰력 강하나, 정서 불안정 가능성.",
+            '5w6': "5w6 (탐구자-충성주의자): 문제 해결사. 지식 축적과 위험 대비 능력 뛰어남. 체계적 분석가이나, 과도한 불안 경향 주의.",
+            '6w5': "6w5 (충성주의자-탐구자): 수호자. 신뢰 구축과 지적 방어 전략 결합. 충성심과 분석력 강하나, 의심 과다로 인한 고립 위험.",
+            '6w7': "6w7 (충성주의자-낙천주의자): 동지. 안정 추구와 긍정적 대처 결합. 팀워크와 유연성 강하나, 충동적 결정 주의.",
+            '7w6': "7w6 (낙천주의자-충성주의자): 엔터테이너. 모험과 관계 중심적 즐거움 추구. 사교성과 창의력 강하나, 깊이 부족 가능성.",
+            '7w8': "7w8 (낙천주의자-도전자): 현실주의자. 자유와 힘의 결합으로 대담한 리더십. 에너지와 독립성 강하나, 타인 무시 위험.",
+            '8w7': "8w7 (도전자-낙천주의자): 독립전사. 힘과 모험 결합으로 과감한 행동력. 리더십과 에너지 강하나, 충동적 분노 주의.",
+            '8w9': "8w9 (도전자-평화주의자): 곰. 보호 본능과 평화 유지력 결합. 안정적 리더십이나, 수동적 공격성 주의.",
+            '9w8': "9w8 (평화주의자-도전자): 중재자. 조화와 힘의 균형 추구. 포용력과 결단력 강하나, 갈등 회피 과다 주의.",
+            '9w1': "9w1 (평화주의자-개혁가): 꿈꾸는 이상주의자. 평화와 원칙의 조화. 온화한 완벽주의이나, 자기주장 부족 위험."
+        };
+
+        // MBTI + 에니어그램 조합 분석 (72가지 - 이전과 동일)
+        const mbtiEnneagramCombinations = {
+            'INTJ-1': { strong: ['전략적 완벽주의', '장기 비전 구현', '체계적 원칙'], weak: ['감정적 유연성', '즉각 결정'], growth: '4번 통합으로 창의성 개발' },
+            'INTJ-2': { strong: ['전략적 도움', '비전 기반 지원', '독립 + 공감'], weak: ['감정 표현', '개인 욕구'], growth: '8번 통합으로 주도성 강화' },
+            'INTJ-3': { strong: ['효율적 성과', '전략적 리더십', '목표 달성'], weak: ['타인 감정 고려', '즉흥성'], growth: '6번 통합으로 불안 감소' },
+            'INTJ-4': { strong: ['독창적 통찰', '깊이 있는 사고', '개성 표현'], weak: ['실행력', '현실적 적용'], growth: '7번 통합으로 활동성 증대' },
+            'INTJ-5': { strong: ['최고 전문성', '독립적 연구', '깊이 있는 분석'], weak: ['대인관계', '즉각 행동'], growth: '8번 통합으로 주도성 강화' },
+            'INTJ-6': { strong: ['위험 대비', '체계적 계획', '신뢰 구축'], weak: ['과도한 우려', '유연성 부족'], growth: '9번 통합으로 여유 있음' },
+            'INTJ-7': { strong: ['전략적 최적화', '효율 추구', '목표 지향'], weak: ['즉흥성', '감정 표현'], growth: '5번 통합으로 깊이 심화' },
+            'INTJ-8': { strong: ['강력한 리더십', '독립성', '전략적 힘'], weak: ['공감력', '협력'], growth: '2번 통합으로 타인 고려' },
+            'INTJ-9': { strong: ['균형 잡힌 관점', '전략적 조화', '포용력'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' },
+            'INTP-1': { strong: ['논리적 완벽성', '원칙 추구', '체계적 사고'], weak: ['감정 표현', '실행력'], growth: '4번 통합으로 창의성 개발' },
+            'INTP-2': { strong: ['논리 기반 도움', '지식 공유', '이해 깊음'], weak: ['자신의 필요 무시', '경계 설정'], growth: '8번 통합으로 주도성 강화' },
+            'INTP-3': { strong: ['효율적 성과', '혁신적 솔루션', '목표 달성'], weak: ['감정 고려', '관계 유지'], growth: '6번 통합으로 불안 감소' },
+            'INTP-4': { strong: ['창의적 분석', '독창적 표현', '깊이 있는 사고'], weak: ['현실 적용', '완성도'], growth: '3번 통합으로 성과 지향' },
+            'INTP-5': { strong: ['최고 전문성', '깊이 있는 연구', '독립적 사고'], weak: ['대인 관계', '결정 능력'], growth: '8번 통합으로 주도성 강화' },
+            'INTP-6': { strong: ['신중한 분석', '위험 대비', '검증 능력'], weak: ['과도한 우려', '즉각 행동'], growth: '7번 통합으로 활동성 증대' },
+            'INTP-7': { strong: ['다양한 관심', '창의적 솔루션', '즉흥적 학습'], weak: ['깊이 부족', '완성도'], growth: '5번 통합으로 깊이 심화' },
+            'INTP-8': { strong: ['논리적 영향력', '독립적 주도', '힘 있는 분석'], weak: ['공감력', '협력'], growth: '2번 통합으로 타인 고려' },
+            'INTP-9': { strong: ['균형 잡힌 분석', '포용적 사고', '조화 추구'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' },
+            'ENTJ-1': { strong: ['효율적 리더십', '명확한 기준', '원칙 기반'], weak: ['감정 고려', '타협'], growth: '7번 통합으로 활동성 증대' },
+            'ENTJ-2': { strong: ['카리스마 있는 리더', '조직 구축', '사명감'], weak: ['자신의 필요 무시', '선의 악용'], growth: '8번 통합으로 주도성 강화' },
+            'ENTJ-3': { strong: ['최강 리더십', '효율성 극대화', '성과 지향'], weak: ['감정 표현', '관계 깊이'], growth: '9번 통합으로 여유 있음' },
+            'ENTJ-4': { strong: ['독창적 리더십', '창의적 비전', '개성 있는 주도'], weak: ['현실 적용', '감정적 안정'], growth: '6번 통합으로 불안 감소' },
+            'ENTJ-5': { strong: ['전략적 통찰', '지식 기반 리더십', '깊이 있는 분석'], weak: ['즉흥성', '대인 관계'], growth: '7번 통합으로 활동성 증대' },
+            'ENTJ-6': { strong: ['신중한 리더십', '위험 대비', '신뢰 구축'], weak: ['과도한 우려', '결정 지연'], growth: '9번 통합으로 여유 있음' },
+            'ENTJ-7': { strong: ['활력 있는 리더', '전략적 실행', '야심찬 목표'], weak: ['깊이 부족', '충동성'], growth: '5번 통합으로 깊이 심화' },
+            'ENTJ-8': { strong: ['압도적 리더십', '강한 영향력', '주도적 행동'], weak: ['공감력', '협력'], growth: '2번 통합으로 타인 고려' },
+            'ENTJ-9': { strong: ['포용적 리더', '조화로운 주도', '균형 잡힌 리더십'], weak: ['자기주장', '결정성'], growth: '3번 통합으로 성과 지향' },
+            'ENFJ-1': { strong: ['원칙 기반 리더', '의미 있는 영향력', '도덕적 리더십'], weak: ['완벽주의', '개인 욕구'], growth: '4번 통합으로 창의성 개발' },
+            'ENFJ-2': { strong: ['최고의 카리스마', '깊은 공감력', '사명감 있는 리더'], weak: ['소진', '경계'], growth: '8번 통합으로 주도성 강화' },
+            'ENFJ-3': { strong: ['영감 주는 리더', '효율성', '성과 지향'], weak: ['진정성', '깊은 관계'], growth: '9번 통합으로 여유 있음' },
+            'ENFJ-4': { strong: ['감정 몰입적 리더', '창의적 영감', '개성 있는 주도'], weak: ['실행력', '감정적 롤러코스터'], growth: '3번 통합으로 성과 지향' },
+            'ENFJ-5': { strong: ['지혜로운 리더', '통찰력 있는 영감', '깊이 있는 주도'], weak: ['즉흥성', '과잉 분석'], growth: '7번 통합으로 활동성 증대' },
+            'ENFJ-6': { strong: ['신뢰 기반 리더', '안정적 영감', '봉사하는 리더'], weak: ['과도한 우려', '의심'], growth: '9번 통합으로 여유 있음' },
+            'ENFJ-7': { strong: ['즐거운 리더', '에너지 있는 영감', '활력 있는 주도'], weak: ['깊이 부족', '충동성'], growth: '5번 통합으로 깊이 심화' },
+            'ENFJ-8': { strong: ['강력한 리더', '영감과 힘 결합', '주도적 영향력'], weak: ['공감 과다', '수동성'], growth: '2번 통합으로 타인 고려' },
+            'ENFJ-9': { strong: ['중재자 리더', '조화로운 영감', '포용적 주도'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' },
+            'INFJ-1': { strong: ['의미 기반 비전', '도덕적 리더', '원칙 있는 주도'], weak: ['완벽주의', '개인 욕구'], growth: '4번 통합으로 창의성 개발' },
+            'INFJ-2': { strong: ['깊은 공감력', '헌신적 도움', '영혼의 조력자'], weak: ['소진', '경계 설정'], growth: '8번 통합으로 주도성 강화' },
+            'INFJ-3': { strong: ['의미 있는 성과', '영감 주는 리더', '깊이 있는 목표'], weak: ['진정성', '완성도'], growth: '6번 통합으로 불안 감소' },
+            'INFJ-4': { strong: ['영혼의 예술가', '창의적 통찰', '깊은 개성'], weak: ['현실 적용', '과도한 감정'], growth: '3번 통합으로 성과 지향' },
+            'INFJ-5': { strong: ['비전 있는 현자', '깊이 있는 통찰', '지혜로운 주도'], weak: ['행동력', '관계 유지'], growth: '7번 통합으로 활동성 증대' },
+            'INFJ-6': { strong: ['신뢰 기반 비전', '안정적 리더', '봉사하는 현자'], weak: ['과도한 우려', '결정 지연'], growth: '9번 통합으로 여유 있음' },
+            'INFJ-7': { strong: ['활기 있는 비전', '창의적 영감', '다양한 관심'], weak: ['깊이 부족', '일관성'], growth: '5번 통합으로 깊이 심화' },
+            'INFJ-8': { strong: ['강력한 비전', '영향력 있는 리더', '주도적 영감'], weak: ['공감 과다', '충돌'], growth: '2번 통합으로 타인 고려' },
+            'INFJ-9': { strong: ['중재자 현자', '조화로운 비전', '포용적 리더'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' },
+            'INFP-1': { strong: ['이상 추구적 완벽성', '원칙 있는 창의', '의미 있는 과정'], weak: ['현실성', '결정력'], growth: '3번 통합으로 성과 지향' },
+            'INFP-2': { strong: ['진심 어린 도움', '창의적 지원', '예술적 공감'], weak: ['소진', '개인 욕구'], growth: '8번 통합으로 주도성 강화' },
+            'INFP-3': { strong: ['의미 있는 성과', '개성 있는 목표', '창의적 성취'], weak: ['현실 적용', '진정성 부족'], growth: '6번 통합으로 불안 감소' },
+            'INFP-4': { strong: ['최고의 창의력', '감정 표현', '진정한 개성'], weak: ['현실성', '활동력'], growth: '3번 통합으로 성과 지향' },
+            'INFP-5': { strong: ['통찰력 있는 창의', '이상과 지식', '깊이 있는 개성'], weak: ['실행력', '대인 관계'], growth: '7번 통합으로 활동성 증대' },
+            'INFP-6': { strong: ['신뢰 기반 창의', '의미 있는 안정', '충성 있는 개성'], weak: ['과도한 우려', '자기 의심'], growth: '9번 통합으로 여유 있음' },
+            'INFP-7': { strong: ['즐거운 창의', '다양한 표현', '활기 있는 개성'], weak: ['깊이 부족', '일관성'], growth: '5번 통합으로 깊이 심화' },
+            'INFP-8': { strong: ['강렬한 창의', '영향력 있는 개성', '열정적 표현'], weak: ['공감 부족', '충돌'], growth: '2번 통합으로 타인 고려' },
+            'INFP-9': { strong: ['조화로운 창의', '중재자 개성', '포용적 표현'], weak: ['결정성', '주도성'], growth: '3번 통합으로 성과 지향' },
+            'ISTJ-1': { strong: ['의무적 완벽성', '신뢰할 수 있는 원칙', '체계적 효율'], weak: ['유연성', '개인 욕구'], growth: '7번 통합으로 활동성 증대' },
+            'ISTJ-2': { strong: ['책임감 있는 도움', '신뢰할 수 있는 지원', '실무적 헌신'], weak: ['개인 욕구 무시', '감정 표현'], growth: '8번 통합으로 주도성 강화' },
+            'ISTJ-3': { strong: ['신뢰할 수 있는 성과', '실무적 리더', '체계적 효율'], weak: ['감정 고려', '개성'], growth: '9번 통합으로 여유 있음' },
+            'ISTJ-4': { strong: ['독특한 효율성', '개성 있는 실무', '신뢰 있는 개선'], weak: ['현실성', '감정적 안정'], growth: '6번 통합으로 불안 감소' },
+            'ISTJ-5': { strong: ['체계적 전문성', '신뢰할 수 있는 분석', '깊이 있는 지식'], weak: ['대인 관계', '즉흥성'], growth: '7번 통합으로 활동성 증대' },
+            'ISTJ-6': { strong: ['신중한 리더', '위험 대비 체계', '신뢰 기반'], weak: ['과도한 우려', '결정 지연'], growth: '9번 통합으로 여유 있음' },
+            'ISTJ-7': { strong: ['활기 있는 효율', '다양한 응용', '즐거운 과정'], weak: ['깊이 부족', '충동성'], growth: '5번 통합으로 깊이 심화' },
+            'ISTJ-8': { strong: ['강력한 리더', '신뢰할 수 있는 힘', '주도적 실무'], weak: ['공감력', '협력'], growth: '2번 통합으로 타인 고려' },
+            'ISTJ-9': { strong: ['균형 잡힌 효율', '조화로운 리더', '포용적 실무'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' },
+            'ISFJ-1': { strong: ['원칙 있는 도움', '신뢰할 수 있는 봉사', '의무적 완벽'], weak: ['개인 욕구', '유연성'], growth: '4번 통합으로 창의성 개발' },
+            'ISFJ-2': { strong: ['최상의 공감력', '헌신적 봉사', '신뢰 기반 도움'], weak: ['소진', '경계 설정'], growth: '8번 통합으로 주도성 강화' },
+            'ISFJ-3': { strong: ['실무적 성과', '신뢰할 수 있는 효율', '도움 주는 리더'], weak: ['개성', '진정성'], growth: '6번 통합으로 불안 감소' },
+            'ISFJ-4': { strong: ['감정 있는 실무', '창의적 도움', '개성 있는 봉사'], weak: ['현실성', '과도한 감정'], growth: '3번 통합으로 성과 지향' },
+            'ISFJ-5': { strong: ['신중한 도움', '깊이 있는 이해', '지혜로운 봉사'], weak: ['행동력', '관계 확대'], growth: '7번 통합으로 활동성 증대' },
+            'ISFJ-6': { strong: ['신뢰 기반 봉사', '안정적 도움', '충성 있는 지원'], weak: ['과도한 우려', '결정 지연'], growth: '9번 통합으로 여유 있음' },
+            'ISFJ-7': { strong: ['활기 있는 도움', '다양한 봉사', '즐거운 지원'], weak: ['깊이 부족', '일관성'], growth: '5번 통합으로 깊이 심화' },
+            'ISFJ-8': { strong: ['강한 옹호자', '보호하는 리더', '주도적 봉사'], weak: ['공감 과다', '충돌'], growth: '2번 통합으로 타인 고려' },
+            'ISFJ-9': { strong: ['중재자 봉사자', '조화로운 도움', '포용적 지원'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' },
+            'ESTJ-1': { strong: ['효율적 리더', '명확한 기준', '원칙 기반 관리'], weak: ['감정 고려', '타협'], growth: '7번 통합으로 활동성 증대' },
+            'ESTJ-2': { strong: ['카리스마 있는 리더', '책임감 있는 도움', '사명감'], weak: ['개인 욕구', '감정 표현'], growth: '8번 통합으로 주도성 강화' },
+            'ESTJ-3': { strong: ['최강 리더', '효율 극대화', '결과 지향'], weak: ['감정', '개성'], growth: '9번 통합으로 여유 있음' },
+            'ESTJ-4': { strong: ['독창적 리더', '개성 있는 관리', '창의적 비전'], weak: ['감정적 안정성', '현실성'], growth: '6번 통합으로 불안 감소' },
+            'ESTJ-5': { strong: ['전략적 리더', '지식 기반 관리', '깊이 있는 분석'], weak: ['즉흥성', '대인 관계'], growth: '7번 통합으로 활동성 증대' },
+            'ESTJ-6': { strong: ['신중한 리더', '위험 대비', '신뢰 구축'], weak: ['과도한 우려', '결정 지연'], growth: '9번 통합으로 여유 있음' },
+            'ESTJ-7': { strong: ['활기 있는 리더', '전략적 실행', '야심찬 목표'], weak: ['깊이 부족', '충동성'], growth: '5번 통합으로 깊이 심화' },
+            'ESTJ-8': { strong: ['압도적 리더', '강한 리더십', '주도적 행동'], weak: ['공감력', '협력'], growth: '2번 통합으로 타인 고려' },
+            'ESTJ-9': { strong: ['포용적 리더', '조화로운 관리', '균형 잡힌 리더'], weak: ['자기주장', '결정성'], growth: '3번 통합으로 성과 지향' },
+            'ESFJ-1': { strong: ['도덕적 리더', '원칙 있는 봉사', '의미 있는 영향'], weak: ['완벽주의', '개인 욕구'], growth: '4번 통합으로 창의성 개발' },
+            'ESFJ-2': { strong: ['최고의 카리스마', '깊은 공감력', '영향력 있는 봉사'], weak: ['소진', '경계'], growth: '8번 통합으로 주도성 강화' },
+            'ESFJ-3': { strong: ['영감 주는 리더', '효율성', '성과 지향 봉사'], weak: ['진정성', '깊은 관계'], growth: '9번 통합으로 여유 있음' },
+            'ESFJ-4': { strong: ['감정 있는 리더', '창의적 봉사', '개성 있는 영향'], weak: ['현실성', '감정적 안정'], growth: '3번 통합으로 성과 지향' },
+            'ESFJ-5': { strong: ['지혜로운 리더', '통찰력 있는 봉사', '깊이 있는 영향'], weak: ['즉흥성', '과잉 분석'], growth: '7번 통합으로 활동성 증대' },
+            'ESFJ-6': { strong: ['신뢰 기반 리더', '안정적 봉사', '보호하는 리더'], weak: ['과도한 우려', '의심'], growth: '9번 통합으로 여유 있음' },
+            'ESFJ-7': { strong: ['즐거운 리더', '에너지 있는 봉사', '활력 있는 영향'], weak: ['깊이 부족', '충동성'], growth: '5번 통합으로 깊이 심화' },
+            'ESFJ-8': { strong: ['강력한 리더', '영향력 있는 리더십', '주도적 봉사'], weak: ['공감 과다', '수동성'], growth: '2번 통합으로 타인 고려' },
+            'ESFJ-9': { strong: ['중재자 리더', '조화로운 봉사', '포용적 영향'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' },
+            'ISTP-1': { strong: ['효율적 분석', '원칙 있는 실무', '체계적 해결'], weak: ['감정 표현', '유연성'], growth: '7번 통합으로 활동성 증대' },
+            'ISTP-2': { strong: ['실용적 도움', '문제 해결 지원', '신뢰할 수 있는 조력'], weak: ['감정 표현', '개인 욕구'], growth: '8번 통합으로 주도성 강화' },
+            'ISTP-3': { strong: ['효율적 성과', '실무적 리더', '빠른 결과'], weak: ['감정 고려', '관계'], growth: '9번 통합으로 여유 있음' },
+            'ISTP-4': { strong: ['독창적 분석', '개성 있는 해결', '창의적 실무'], weak: ['감정적 안정', '현실성'], growth: '6번 통합으로 불안 감소' },
+            'ISTP-5': { strong: ['최고 전문성', '깊이 있는 분석', '신뢰할 수 있는 지식'], weak: ['대인 관계', '감정 표현'], growth: '7번 통합으로 활동성 증대' },
+            'ISTP-6': { strong: ['신중한 분석', '위험 대비', '검증 능력'], weak: ['과도한 우려', '즉각 행동'], growth: '9번 통합으로 여유 있음' },
+            'ISTP-7': { strong: ['다양한 해결', '창의적 실무', '즐거운 분석'], weak: ['깊이 부족', '충동성'], growth: '5번 통합으로 깊이 심화' },
+            'ISTP-8': { strong: ['강력한 행동', '독립적 해결', '주도적 실무'], weak: ['공감력', '협력'], growth: '2번 통합으로 타인 고려' },
+            'ISTP-9': { strong: ['균형 잡힌 분석', '조화로운 해결', '포용적 실무'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' },
+            'ISFP-1': { strong: ['원칙 있는 창의', '신뢰할 수 있는 개성', '의미 있는 표현'], weak: ['현실성', '결정력'], growth: '3번 통합으로 성과 지향' },
+            'ISFP-2': { strong: ['진심 어린 도움', '창의적 지원', '따뜻한 공감'], weak: ['소진', '경계'], growth: '8번 통합으로 주도성 강화' },
+            'ISFP-3': { strong: ['의미 있는 성과', '개성 있는 목표', '창의적 성취'], weak: ['현실성', '진정성 부족'], growth: '6번 통합으로 불안 감소' },
+            'ISFP-4': { strong: ['최고의 창의성', '감정 표현', '진정한 개성'], weak: ['현실성', '행동력'], growth: '3번 통합으로 성과 지향' },
+            'ISFP-5': { strong: ['통찰력 있는 창의', '깊이 있는 개성', '지혜로운 표현'], weak: ['행동력', '대인 관계'], growth: '7번 통합으로 활동성 증대' },
+            'ISFP-6': { strong: ['신뢰 기반 창의', '안정적 표현', '충성 있는 개성'], weak: ['과도한 우려', '자기 의심'], growth: '9번 통합으로 여유 있음' },
+            'ISFP-7': { strong: ['즐거운 창의', '다양한 표현', '활기 있는 개성'], weak: ['깊이 부족', '일관성'], growth: '5번 통합으로 깊이 심화' },
+            'ISFP-8': { strong: ['강렬한 창의', '영향력 있는 개성', '열정적 표현'], weak: ['공감 과다', '충돌'], growth: '2번 통합으로 타인 고려' },
+            'ISFP-9': { strong: ['조화로운 창의', '중재자 개성', '포용적 표현'], weak: ['결정성', '주도성'], growth: '3번 통합으로 성과 지향' },
+            'ESTP-1': { strong: ['효율적 실행', '명확한 기준', '신속한 결정'], weak: ['감정 고려', '깊이'], growth: '7번 통합으로 활동성 증대' },
+            'ESTP-2': { strong: ['카리스마 있는 리더', '실용적 도움', '사명감'], weak: ['개인 욕구', '감정 표현'], growth: '8번 통합으로 주도성 강화' },
+            'ESTP-3': { strong: ['효율적 성과', '빠른 리더', '결과 지향'], weak: ['감정', '개성'], growth: '9번 통합으로 여유 있음' },
+            'ESTP-4': { strong: ['독창적 실행', '개성 있는 해결', '창의적 행동'], weak: ['감정적 안정', '깊이'], growth: '6번 통합으로 불안 감소' },
+            'ESTP-5': { strong: ['전략적 실행', '지식 기반 행동', '적응력'], weak: ['깊이 부족', '대인 관계'], growth: '7번 통합으로 활동성 증대' },
+            'ESTP-6': { strong: ['신중한 실행', '위험 관리', '신뢰 구축'], weak: ['과도한 우려', '충동성'], growth: '9번 통합으로 여유 있음' },
+            'ESTP-7': { strong: ['활기 있는 리더', '전략적 실행', '모험정신'], weak: ['깊이 부족', '충동적 판단'], growth: '5번 통합으로 깊이 심화' },
+            'ESTP-8': { strong: ['강력한 리더', '압도적 영향력', '주도적 행동'], weak: ['공감력', '협력'], growth: '2번 통합으로 타인 고려' },
+            'ESTP-9': { strong: ['포용적 리더', '조화로운 행동', '균형 잡힌 실행'], weak: ['자기주장', '결정성'], growth: '3번 통합으로 성과 지향' },
+            'ESFP-1': { strong: ['도덕적 리더', '원칙 있는 봉사', '의미 있는 에너지'], weak: ['완벽주의', '깊이'], growth: '4번 통합으로 창의성 개발' },
+            'ESFP-2': { strong: ['최고의 카리스마', '깊은 공감력', '영향력 있는 봉사'], weak: ['소진', '깊이'], growth: '8번 통합으로 주도성 강화' },
+            'ESFP-3': { strong: ['활기 있는 리더', '효율성', '성과 지향 에너지'], weak: ['깊이', '진정성'], growth: '9번 통합으로 여유 있음' },
+            'ESFP-4': { strong: ['감정 있는 리더', '창의적 봉사', '개성 있는 영향'], weak: ['깊이', '감정적 안정'], growth: '3번 통합으로 성과 지향' },
+            'ESFP-5': { strong: ['지혜로운 리더', '통찰력 있는 봉사', '적응력'], weak: ['깊이', '과잉 분석'], growth: '7번 통합으로 활동성 증대' },
+            'ESFP-6': { strong: ['신뢰 기반 리더', '안정적 봉사', '보호하는 리더'], weak: ['과도한 우려', '깊이'], growth: '9번 통합으로 여유 있음' },
+            'ESFP-7': { strong: ['최고의 즐거움', '에너지 있는 봉사', '활력 넘치는 영향'], weak: ['깊이 부족', '일관성'], growth: '5번 통합으로 깊이 심화' },
+            'ESFP-8': { strong: ['강력한 리더', '영향력 있는 리더십', '주도적 봉사'], weak: ['공감 과다', '깊이'], growth: '2번 통합으로 타인 고려' },
+            'ESFP-9': { strong: ['중재자 리더', '조화로운 봉사', '포용적 영향'], weak: ['결정성', '자기주장'], growth: '3번 통합으로 성과 지향' }
+        };
+
+        let currentPage = 0, shuffledQuestions = [], answers = {}, selectedMBTI = '', calculatedScores = {};
+        const questionsPerPage = 12, totalPages = 12;
+
+        function getAllQuestions() {
+            let allQuestions = [];
+            for (let type in questionsData) {
+                questionsData[type].forEach(q => {
+                    allQuestions.push({...q, type: parseInt(type.replace('type', ''))});
+                });
+            }
+            return allQuestions;
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function shuffleQuestions() {
+            shuffledQuestions = shuffleArray(getAllQuestions());
+        }
+
+        function renderQuestions() {
+            const start = currentPage * questionsPerPage;
+            const questions = shuffledQuestions.slice(start, start + questionsPerPage);
+            const container = document.getElementById('question-container');
+            
+            let html = `<h3 style="text-align:center;margin-bottom:20px;">페이지 ${currentPage + 1} / ${totalPages}</h3>`;
+            
+            questions.forEach((q, index) => {
+                const globalIndex = start + index;
+                html += `
+                    <div class="question">
+                        <div class="question-text">
+                            <span class="question-num">${globalIndex + 1}</span>${q.text}
+                        </div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q${globalIndex}" value="5" onchange="updateNavigation()"> 매우 그렇다</label>
+                            <label><input type="radio" name="q${globalIndex}" value="4" onchange="updateNavigation()"> 그렇다</label>
+                            <label><input type="radio" name="q${globalIndex}" value="3" onchange="updateNavigation()"> 보통이다</label>
+                            <label><input type="radio" name="q${globalIndex}" value="2" onchange="updateNavigation()"> 덜 그렇다</label>
+                            <label><input type="radio" name="q${globalIndex}" value="1" onchange="updateNavigation()"> 전혀 그렇지 않다</label>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            const completed = start;
+            document.getElementById('progress').textContent = `페이지 ${currentPage + 1} / ${totalPages} (${completed}/144)`;
+            
+            // 첫 페이지에서는 이전 버튼 비활성화
+            document.getElementById('prev-btn-enneagram').disabled = (currentPage === 0);
+            
+            questions.forEach((q, index) => {
+                const globalIndex = start + index;
+                const savedAnswer = answers[`q${globalIndex}`];
+                if (savedAnswer) {
+                    const radio = document.querySelector(`input[name="q${globalIndex}"][value="${savedAnswer}"]`);
+                    if (radio) radio.checked = true;
+                }
+            });
+        }
+
+        function saveCurrentAnswers() {
+            const start = currentPage * questionsPerPage;
+            for (let i = 0; i < questionsPerPage; i++) {
+                const globalIndex = start + i;
+                const selected = document.querySelector(`input[name="q${globalIndex}"]:checked`);
+                if (selected) {
+                    answers[`q${globalIndex}`] = selected.value;
+                }
+            }
+        }
+
+        function updateNavigation() {
+            const start = currentPage * questionsPerPage;
+            let allAnswered = true;
+            for (let i = 0; i < questionsPerPage && start + i < shuffledQuestions.length; i++) {
+                const globalIndex = start + i;
+                const selected = document.querySelector(`input[name="q${globalIndex}"]:checked`);
+                if (!selected) {
+                    allAnswered = false;
+                    break;
+                }
+            }
+            
+            document.getElementById('next-btn-enneagram').disabled = !allAnswered;
+        }
+
+        function nextPage() {
+            saveCurrentAnswers();
+            
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                renderQuestions();
+                updateNavigation();
+                window.scrollTo(0, 0);
+            } else {
+                goToMBTI();
+            }
+        }
+
+        function prevPage() {
+            saveCurrentAnswers();
+            
+            if (currentPage > 0) {
+                currentPage--;
+                renderQuestions();
+                updateNavigation();
+                document.getElementById('prev-btn-enneagram').disabled = (currentPage === 0);
+                window.scrollTo(0, 0);
+            } else if (document.getElementById('mbti-page').classList.contains('active')) {
+                document.getElementById('enneagram-pages').classList.add('active');
+                document.getElementById('mbti-page').classList.remove('active');
+                currentPage = totalPages - 1;
+                renderQuestions();
+                updateNavigation();
+                document.getElementById('prev-btn-enneagram').disabled = false;
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function goBackToTest() {
+            document.getElementById('enneagram-pages').classList.add('active');
+            document.getElementById('mbti-page').classList.remove('active');
+            currentPage = totalPages - 1;
+            renderQuestions();
+            updateNavigation();
+            window.scrollTo(0, 0);
+        }
+
+        function goToMBTI() {
+            saveCurrentAnswers();
+            calculateEnneagramScores();
+            document.getElementById('enneagram-pages').classList.remove('active');
+            document.getElementById('mbti-page').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function calculateEnneagramScores() {
+            const scores = {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+            
+            shuffledQuestions.forEach((q, index) => {
+                const answer = answers[`q${index}`];
+                if (answer) {
+                    let score = parseInt(answer);
+                    if (q.reverse) score = 6 - score;
+                    scores[q.type] += score;
+                }
+            });
+            
+            calculatedScores = scores;
+            return scores;
+        }
+
+        function getEnneagramType(scores) {
+            const sorted = Object.entries(scores).sort(([,a],[,b]) => b-a);
+            const primary = parseInt(sorted[0][0]);
+            const wingTypes = [primary - 1, primary + 1].filter(t => t >= 1 && t <= 9);
+            let wing = primary;
+            
+            if (wingTypes.length > 0) {
+                wing = wingTypes[0];
+                let maxWingScore = scores[wingTypes[0]] || 0;
+                
+                if (wingTypes.length > 1 && (scores[wingTypes[1]] || 0) > maxWingScore) {
+                    wing = wingTypes[1];
+                }
+            }
+            
+            return { primary, wing: (primary === wing ? wing : wing), combo: primary === wing ? `${primary}` : `${primary}w${wing}` };
+        }
+
+        function selectMBTI(type, element) {
+            document.querySelectorAll('.mbti-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedMBTI = type;
+            document.getElementById('mbti-next').disabled = false;
+        }
+
+        function initMBTI() {
+            const mbtiTypes = ['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
+            const grid = document.getElementById('mbti-grid');
+            grid.innerHTML = '';
+            mbtiTypes.forEach(type => {
+                const div = document.createElement('div');
+                div.className = 'mbti-option';
+                div.textContent = type;
+                div.onclick = () => selectMBTI(type, div);
+                grid.appendChild(div);
+            });
+        }
+
+        function showFinalResult() {
+            if (!selectedMBTI) {
+                alert('MBTI 유형을 선택해주세요.');
+                return;
+            }
+            
+            const scores = calculatedScores;
+            const enneagram = getEnneagramType(scores);
+            const headScore = (scores[2] + scores[3] + scores[4]);
+            const heartScore = (scores[5] + scores[6] + scores[7]);
+            const gutScore = (scores[8] + scores[9] + scores[1]);
+            const totalScore = headScore + heartScore + gutScore;
+            
+            const headPercent = (headScore / totalScore * 100).toFixed(1);
+            const heartPercent = (heartScore / totalScore * 100).toFixed(1);
+            const gutPercent = (gutScore / totalScore * 100).toFixed(1);
+            
+            const combinationKey = `${selectedMBTI}-${enneagram.primary}`;
+            const mbtiCombo = mbtiEnneagramCombinations[combinationKey] || { strong: [], weak: [], growth: '' };
+            
+            let html = `
+                <h2 style="margin-bottom: 35px;">🎯 검사 결과 분석</h2>
+                
+                <div class="chart-group">
+                    <div class="chart-title">📈 중심별 분포 (머리형/가슴형/장형)</div>
+                    <div class="bar-container">
+                        <div class="bar">
+                            <div class="bar-label">머리형 (2,3,4)</div>
+                            <div class="bar-fill" style="width:${headPercent}%">
+                                <span class="bar-percent">${headPercent}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar">
+                            <div class="bar-label">가슴형 (5,6,7)</div>
+                            <div class="bar-fill" style="width:${heartPercent}%">
+                                <span class="bar-percent">${heartPercent}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar">
+                            <div class="bar-label">장형 (8,9,1)</div>
+                            <div class="bar-fill" style="width:${gutPercent}%">
+                                <span class="bar-percent">${gutPercent}%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-group">
+                    <div class="chart-title">🎭 모든 유형 점수 (유형별 순서)</div>
+            `;
+            
+            // 고정된 순서: 1,2,3,4,5,6,7,8,9
+            const fixedOrder = [2, 3, 4, 5, 6, 7, 8, 9, 1];
+            
+            fixedOrder.forEach(type => {
+                const score = scores[type];
+                const isPrimary = type === enneagram.primary;
+                html += `
+                    <div class="bar-container">
+                        <div class="bar" style="${isPrimary ? 'border: 2px solid #FDD835; box-shadow: 0 0 8px rgba(255,235,59,0.5);' : ''}">
+                            <div class="bar-label">${typeNames[type]} (${type}번)</div>
+                            <div class="bar-fill" style="width:${(score/80*100).toFixed(1)}%">
+                                <span class="bar-percent">${score}점</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `</div>`;
+            
+            html += `
+                <div class="result-section">
+                    <h3>🔮 주 유형 및 날개 유형: 
+                        <span class="enneagram-type-title">${typeNames[enneagram.primary]}(${enneagram.primary}번) w${enneagram.wing}</span>
+                    </h3>
+                    <p>${wingCombinations[enneagram.combo]}</p>
+                    <p class="basis-title">📋 결정 근거:</p>
+                    <p style="margin-left: 15px;">
+                        에니어그램 검사 144문항 중 ${enneagram.primary}번 유형이 최고 점수(${scores[enneagram.primary]}점)로 주 유형으로 결정됨. 
+                        ${enneagram.wing}번 유형(${scores[enneagram.wing]}점)과의 상호작용으로 날개 유형 결정. 
+                        에니어그램 이론상 주 유형이 성격의 핵심 동기와 두려움을 결정하며, 날개(wing)는 주 유형의 성향을 변형시켜 성격 표현의 미묘한 차이를 만듦.
+                    </p>
+                </div>
+
+                <div class="result-section">
+                    <h3>🔗 ${selectedMBTI} + ${enneagram.primary}번 (${typeNames[enneagram.primary]}) 통합 분석</h3>
+                    <p class="basis-title">📋 분석 근거:</p>
+                    <p style="margin-left: 15px;">
+                        MBTI의 인지 기능 선호도와 에니어그램의 핵심 두려움/욕망이 상호작용하여 성격의 독특한 표현 형태 결정. 
+                        ${selectedMBTI}의 인지 프로세스가 ${typeNames[enneagram.primary]} 유형의 핵심 동기를 어떻게 처리하고 표현하는지가 개인의 성격 특성을 규정.
+                    </p>
+                    
+                    <h4>💪 강점</h4>
+                    <ul>
+                        ${Array.isArray(mbtiCombo.strong) ? mbtiCombo.strong.map(s => `<li>${s}</li>`).join('') : 
+                         typeof mbtiCombo.strong === 'string' ? `<li>${mbtiCombo.strong}</li>` : '<li>개별 분석 필요</li>'}
+                    </ul>
+                    
+                    <h4>⚠️ 개선 과제</h4>
+                    <ul>
+                        ${Array.isArray(mbtiCombo.weak) ? mbtiCombo.weak.map(w => `<li>${w}</li>`).join('') : 
+                         typeof mbtiCombo.weak === 'string' ? `<li>${mbtiCombo.weak}</li>` : '<li>개별 분석 필요</li>'}
+                    </ul>
+                    
+                    <h4>🌱 성장 경로</h4>
+                    <p style="margin-left: 15px;">
+                        ${Array.isArray(mbtiCombo.growth) ? mbtiCombo.growth.join(', ') : mbtiCombo.growth || '개별 성장 경로 상담 필요'}
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('final-result').innerHTML = html;
+            document.getElementById('mbti-page').classList.remove('active');
+            document.getElementById('result-page').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            shuffleQuestions();
+            renderQuestions();
+            updateNavigation();
+            initMBTI();
+        });
+    </script>
+</body>
+</html>
